@@ -78,7 +78,10 @@
 							?>
 						</div>
 					</div>
-				</div>
+									<div class="col-md-3"><div class="form-group"><label class="control-label">Sort students</label>
+<?php echo form_dropdown('sort', array('roll' => 'Roll number (default)', 'name_asc' => 'Name A - Z', 'name_desc' => 'Name Z - A', 'roll_desc' => 'Roll number (high to low)', 'reg_asc' => 'Register number'), $this->input->post('sort'), "class='form-control' data-plugin-selectTwo data-width='100%' data-minimum-results-for-search='Infinity'"); ?>
+</div></div>
+</div>
 			</div>
 			<footer class="panel-footer">
 				<div class="row">

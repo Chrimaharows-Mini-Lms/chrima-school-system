@@ -1,0 +1,26 @@
+-- Optional: the application creates this table automatically the first time Lesson Plan is opened.
+CREATE TABLE IF NOT EXISTS `lesson_plan` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `branch_id` int(11) NOT NULL DEFAULT 0,
+  `session_id` int(11) NOT NULL DEFAULT 0,
+  `teacher_id` int(11) NOT NULL,
+  `class_id` int(11) NOT NULL,
+  `section_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `week_start` date NOT NULL,
+  `week_end` date NOT NULL,
+  `lang` varchar(2) NOT NULL DEFAULT 'en',
+  `data` longtext DEFAULT NULL,
+  `progress` longtext DEFAULT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'draft',
+  `admin_comment` text DEFAULT NULL,
+  `submitted_at` datetime DEFAULT NULL,
+  `reviewed_at` datetime DEFAULT NULL,
+  `reviewed_by` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_plan` (`teacher_id`,`class_id`,`section_id`,`subject_id`,`week_start`,`lang`),
+  KEY `idx_week` (`week_start`),
+  KEY `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

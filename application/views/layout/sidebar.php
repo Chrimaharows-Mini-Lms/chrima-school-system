@@ -781,6 +781,27 @@
                         </ul>
                     </li>
                     <?php }} ?>
+                    <?php if (in_array((int)loggedin_role_id(), array(1, 2, 3), true)) { ?>
+                    <li class="nav-parent <?php if ($main_menu == 'lesson_plan') echo 'nav-expanded nav-active';?>">
+                        <a>
+                            <i class="icons icon-book-open"></i><span>Lesson Plan</span>
+                        </a>
+                        <ul class="nav nav-children">
+                            <li class="<?php if ($sub_page == 'lesson_plan/index') echo 'nav-active';?>">
+                                <a href="<?=base_url('lesson_plan')?>"><span><i class="fas fa-caret-right" aria-hidden="true"></i>Weekly Lesson Plans</span></a>
+                            </li>
+                            <?php if (loggedin_role_id() == 3) { ?>
+                            <li class="<?php if ($sub_page == 'lesson_plan/create') echo 'nav-active';?>">
+                                <a href="<?=base_url('lesson_plan/create')?>"><span><i class="fas fa-caret-right" aria-hidden="true"></i>New Lesson Plan</span></a>
+                            </li>
+                            <?php } else { ?>
+                            <li>
+                                <a href="<?=base_url('lesson_plan?status=submitted')?>"><span><i class="fas fa-caret-right" aria-hidden="true"></i>Waiting for Review</span></a>
+                            </li>
+                            <?php } ?>
+                        </ul>
+                    </li>
+                    <?php } ?>
                     <?php
                     if (moduleIsEnabled('homework')) {
                         if(get_permission('homework', 'is_view') ||
@@ -920,6 +941,26 @@
                                     <li class="<?php if ($sub_page == 'gradebook/report') echo 'nav-active';?>">
                                         <a href="<?=base_url('gradebook/report')?>">
                                             <span>Term Results & Ranking</span>
+                                        </a>
+                                    </li>
+                                    <li class="<?php if (isset($active_doc) && $active_doc == 'rank_list') echo 'nav-active';?>">
+                                        <a href="<?=base_url('exam_sheets/rank_list')?>">
+                                            <span>Rank List</span>
+                                        </a>
+                                    </li>
+                                    <li class="<?php if (isset($active_doc) && $active_doc == 'report_card') echo 'nav-active';?>">
+                                        <a href="<?=base_url('exam_sheets/report_card')?>">
+                                            <span>Report Card</span>
+                                        </a>
+                                    </li>
+                                    <li class="<?php if (isset($active_doc) && $active_doc == 'transfer_sheet') echo 'nav-active';?>">
+                                        <a href="<?=base_url('exam_sheets/transfer_sheet')?>">
+                                            <span>Transfer Sheet</span>
+                                        </a>
+                                    </li>
+                                    <li class="<?php if (isset($active_doc) && $active_doc == 'name_list') echo 'nav-active';?>">
+                                        <a href="<?=base_url('exam_sheets/name_list')?>">
+                                            <span>Name List</span>
                                         </a>
                                     </li>
                                     <?php if (is_superadmin_loggedin()) { ?>

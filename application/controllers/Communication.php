@@ -37,6 +37,11 @@ class Communication extends Admin_Controller
             $this->data['inside_subview'] = is_parent_loggedin() ? 'message_parent_inbox' : 'message_inbox';
         } elseif ($action == 'sent') {
             $this->data['inside_subview'] = is_parent_loggedin() ? 'message_parent_sent' : 'message_sent';
+        } elseif ($action == 'bulk') {
+            if (is_parent_loggedin() || loggedin_role_id() == 7) {
+                access_denied();
+            }
+            $this->data['inside_subview'] = 'message_bulk';
         } elseif ($action == 'important') {
             $this->data['inside_subview'] = 'message_important';
         } elseif ($action == 'trash') {
@@ -156,6 +161,49 @@ class Communication extends Admin_Controller
             }
             echo json_encode($array);
         }
+    }
+
+    /** Send one message to every parent of the students in a class + section. */
+    public function bulk_send()
+    {
+        if (!$_POST || is_parent_loggedin() || loggedin_role_id() == 7) {
+            access_denied();
+        }
+        $this->form_validation->set_rules('subject', translate('subject'), 'trim|required');
+        $this->form_validation->set_rules('message_body', translate('message'), 'trim|required');
+        if (loggedin_role_id() == 3) {
+            $this->form_validation->set_rules('class_section', translate('class'), 'trim|required');
+        } else {
+            $this->form_validation->set_rules('class_id', translate('class'), 'trim|required');
+            $this->form_validation->set_rules('section_id', translate('section'), 'trim|required');
+        }
+        if (is_superadmin_loggedin()) {
+            $this->form_validation->set_rules('branch_id', translate('branch'), 'required');
+        }
+        if ($this->form_validation->run() === false) {
+            echo json_encode(array('status' => 'fail', 'url' => '', 'error' => $this->form_validation->error_array()));
+            return;
+        }
+        $branchID = is_superadmin_loggedin() ? $this->input->post('branch_id') : $this->application_model->get_branch_id();
+        if (loggedin_role_id() == 3) {
+            $parts = explode(':', (string)$this->input->post('class_section'));
+            $classID = isset($parts[0]) ? $parts[0] : '';
+            $sectionID = isset($parts[1]) ? $parts[1] : '';
+            if (!$this->communication_model->teacherCanAccessClassSection(get_loggedin_user_id(), $classID, $sectionID, $branchID)) {
+                echo json_encode(array('status' => 'fail', 'url' => '', 'error' => array('class_section' => 'You can only send bulk messages to your assigned class sections.')));
+                return;
+            }
+        } else {
+            $classID = $this->input->post('class_id');
+            $sectionID = $this->input->post('section_id');
+        }
+        $count = $this->communication_model->bulk_compose_parents($branchID, $classID, $sectionID, $this->input->post('subject'), $this->input->post('message_body'));
+        if ($count == 0) {
+            echo json_encode(array('status' => 'fail', 'url' => '', 'error' => array('subject' => 'No parents were found for the selected class and section.')));
+            return;
+        }
+        set_alert('success', 'Message sent to ' . $count . ' parent(s).');
+        echo json_encode(array('status' => 'success'));
     }
 
     public function message_reply()

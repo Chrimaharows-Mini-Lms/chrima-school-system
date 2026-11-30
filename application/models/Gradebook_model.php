@@ -225,13 +225,23 @@ class Gradebook_model extends MY_Model
         return true;
     }
 
-    public function getStudents($branchID, $classID, $sectionID)
+    public function getStudents($branchID, $classID, $sectionID, $sort = 'roll')
     {
-        return $this->db->select('e.student_id, e.roll, s.first_name, s.last_name, s.register_no')
+        $this->db->select('e.student_id, e.roll, s.first_name, s.last_name, s.register_no')
             ->from('enroll as e')->join('student as s', 's.id = e.student_id', 'inner')
             ->where('e.branch_id', $branchID)->where('e.session_id', get_session_id())
-            ->where('e.class_id', $classID)->where('e.section_id', $sectionID)
-            ->order_by('e.roll', 'ASC')->get()->result_array();
+            ->where('e.class_id', $classID)->where('e.section_id', $sectionID);
+        if ($sort === 'name_asc' || $sort === 'name_desc') {
+            $dir = ($sort === 'name_asc') ? 'ASC' : 'DESC';
+            $this->db->order_by('s.first_name', $dir)->order_by('s.last_name', $dir);
+        } elseif ($sort === 'roll_desc') {
+            $this->db->order_by('e.roll', 'DESC');
+        } elseif ($sort === 'reg_asc') {
+            $this->db->order_by('s.register_no', 'ASC');
+        } else {
+            $this->db->order_by('e.roll', 'ASC');
+        }
+        return $this->db->get()->result_array();
     }
 
     public function getTeacherMarks($schemeID)

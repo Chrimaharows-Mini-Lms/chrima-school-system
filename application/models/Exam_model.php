@@ -144,7 +144,7 @@ class Exam_model extends CI_Model
     }
 
 
-    public function getMarkAndStudent($branchID, $classID, $sectionID, $examID, $subjectID)
+    public function getMarkAndStudent($branchID, $classID, $sectionID, $examID, $subjectID, $sort = 'roll')
     {
         $this->db->select('en.*,st.first_name,st.last_name,st.register_no,st.category_id,m.mark as get_mark,IFNULL(m.absent, 0) as get_abs,subject.name as subject_name');
         $this->db->from('enroll as en');
@@ -155,7 +155,17 @@ class Exam_model extends CI_Model
         $this->db->where('en.section_id', $sectionID);
         $this->db->where('en.branch_id', $branchID);
         $this->db->where('en.session_id', get_session_id());
-        $this->db->order_by('en.roll', 'ASC');
+        if ($sort === 'name_asc' || $sort === 'name_desc') {
+            $dir = ($sort === 'name_asc') ? 'ASC' : 'DESC';
+            $this->db->order_by('st.first_name', $dir);
+            $this->db->order_by('st.last_name', $dir);
+        } elseif ($sort === 'roll_desc') {
+            $this->db->order_by('en.roll', 'DESC');
+        } elseif ($sort === 'reg_asc') {
+            $this->db->order_by('st.register_no', 'ASC');
+        } else {
+            $this->db->order_by('en.roll', 'ASC');
+        }
         return $this->db->get()->result_array();
     }
 
