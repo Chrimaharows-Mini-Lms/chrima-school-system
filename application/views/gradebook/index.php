@@ -104,6 +104,11 @@ function gradebook_grade_for_mark($mark, $ranges) {
                         </div>
                     </div>
                 <?php endif; ?>
+                <div class="row">
+                    <div class="col-md-3"><div class="form-group"><label class="control-label">Sort students</label>
+<?php echo form_dropdown('sort', array('roll' => 'Roll number (default)', 'name_asc' => 'Name A - Z', 'name_desc' => 'Name Z - A', 'roll_desc' => 'Roll number (high to low)', 'reg_asc' => 'Register number'), $this->input->post('sort'), "class='form-control' data-plugin-selectTwo data-width='100%' data-minimum-results-for-search='Infinity'"); ?>
+</div></div>
+                </div>
             </div>
             <footer class="panel-footer">
                 <button type="submit" class="btn btn-default pull-right"><i class="fas fa-filter"></i> <?=translate('filter')?></button>

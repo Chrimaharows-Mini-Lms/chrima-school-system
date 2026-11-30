@@ -1,0 +1,2192 @@
+{
+ "sheet_name": "Report Card",
+ "cols": "<cols><col min=\"1\" max=\"1\" width=\"10.7109375\" style=\"19\" customWidth=\"1\"/><col min=\"2\" max=\"2\" width=\"7.140625\" style=\"19\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"10.7109375\" style=\"19\" customWidth=\"1\"/><col min=\"4\" max=\"4\" width=\"6.85546875\" style=\"19\" customWidth=\"1\"/><col min=\"5\" max=\"5\" width=\"8\" style=\"19\" customWidth=\"1\"/><col min=\"6\" max=\"6\" width=\"10\" style=\"19\" customWidth=\"1\"/><col min=\"7\" max=\"7\" width=\"5.42578125\" style=\"19\" customWidth=\"1\"/><col min=\"8\" max=\"8\" width=\"11.42578125\" style=\"19\" bestFit=\"1\" customWidth=\"1\"/><col min=\"9\" max=\"10\" width=\"9.140625\" style=\"19\"/><col min=\"11\" max=\"11\" width=\"23\" style=\"19\" customWidth=\"1\"/><col min=\"12\" max=\"12\" width=\"7.7109375\" style=\"19\" customWidth=\"1\"/><col min=\"13\" max=\"13\" width=\"7.5703125\" style=\"19\" customWidth=\"1\"/><col min=\"14\" max=\"14\" width=\"8.85546875\" style=\"19\" customWidth=\"1\"/><col min=\"15\" max=\"16\" width=\"6.7109375\" style=\"19\" customWidth=\"1\"/><col min=\"17\" max=\"17\" width=\"6.28515625\" style=\"19\" customWidth=\"1\"/><col min=\"18\" max=\"16384\" width=\"9.140625\" style=\"19\"/></cols>",
+ "fit_to_page": true,
+ "margins": "<pageMargins left=\"0.25\" right=\"0.25\" top=\"0.7\" bottom=\"0.68\" header=\"0.3\" footer=\"0.3\"/>",
+ "page_setup": "<pageSetup scale=\"81\" fitToHeight=\"0\" orientation=\"landscape\"/>",
+ "draw_head": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">",
+ "anchors": [
+  "<xdr:twoCellAnchor editAs=\"oneCell\"><xdr:from><xdr:col>2</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>19051</xdr:rowOff></xdr:from><xdr:to><xdr:col>3</xdr:col><xdr:colOff>112395</xdr:colOff><xdr:row>3</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:pic><xdr:nvPicPr><xdr:cNvPr id=\"132\" name=\"Picture 131\" descr=\"C:\\Users\\et\\Desktop\\Album 2\\20220801_102519.jpg\"></xdr:cNvPr><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill rotWithShape=\"1\"><a:blip xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:embed=\"rId1\" cstate=\"print\"><a:extLst><a:ext uri=\"{28A0092B-C50C-407E-A947-70E740481C1C}\"><a14:useLocalDpi xmlns:a14=\"http://schemas.microsoft.com/office/drawing/2010/main\" val=\"0\"/></a:ext></a:extLst></a:blip><a:srcRect l=\"335\" t=\"868\" r=\"-2164\" b=\"-2615\"/><a:stretch/></xdr:blipFill><xdr:spPr bwMode=\"auto\"><a:xfrm><a:off x=\"1190625\" y=\"19051\"/><a:ext cx=\"826770\" cy=\"523874\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln><a:extLst><a:ext uri=\"{53640926-AAD7-44D8-BBD7-CCE9431645EC}\"><a14:shadowObscured xmlns:a14=\"http://schemas.microsoft.com/office/drawing/2010/main\"/></a:ext></a:extLst></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>",
+  "<xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>12</xdr:row><xdr:rowOff>125772</xdr:rowOff></xdr:from><xdr:to><xdr:col>17</xdr:col><xdr:colOff>9478</xdr:colOff><xdr:row>33</xdr:row><xdr:rowOff>171440</xdr:rowOff></xdr:to><xdr:grpSp><xdr:nvGrpSpPr><xdr:cNvPr id=\"24\" name=\"Group 23\"></xdr:cNvPr><xdr:cNvGrpSpPr><a:grpSpLocks/></xdr:cNvGrpSpPr></xdr:nvGrpSpPr><xdr:grpSpPr bwMode=\"auto\"><a:xfrm><a:off x=\"0\" y=\"2337689\"/><a:ext cx=\"10391728\" cy=\"4099084\"/><a:chOff x=\"-17\" y=\"34074\"/><a:chExt cx=\"99569\" cy=\"48783\"/></a:xfrm></xdr:grpSpPr><xdr:sp macro=\"\" textlink=\"\"><xdr:nvSpPr><xdr:cNvPr id=\"27\" name=\"Text Box 2\"></xdr:cNvPr><xdr:cNvSpPr txBox=\"1\"><a:spLocks noChangeArrowheads=\"1\"/></xdr:cNvSpPr></xdr:nvSpPr><xdr:spPr bwMode=\"auto\"><a:xfrm><a:off x=\"-17\" y=\"34074\"/><a:ext cx=\"36299\" cy=\"36938\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val=\"lt1\"><a:lumMod val=\"100000\"/><a:lumOff val=\"0\"/></a:schemeClr></a:solidFill><a:ln w=\"6350\"><a:solidFill><a:srgbClr val=\"000000\"/></a:solidFill><a:miter lim=\"800000\"/><a:headEnd/><a:tailEnd/></a:ln></xdr:spPr><xdr:txBody><a:bodyPr rot=\"0\" vert=\"horz\" wrap=\"square\" lIns=\"91440\" tIns=\"45720\" rIns=\"91440\" bIns=\"45720\" anchor=\"t\" anchorCtr=\"0\" upright=\"1\"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>95-100    Excellent                              = A</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" baseline=\"30000\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>+</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>90-94    Excellent                              = A</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>85-89    V. Good                               = B</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" baseline=\"30000\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>+</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>80-84    V. Good                              = B</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>75-79    Good                                  = C</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" baseline=\"30000\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>+</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>70-74       Good                               = C</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>65-69    Satisfactory                        = D</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" baseline=\"30000\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>+</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>60-64     Satisfactory                       = D</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>50-59      Needs Improvement           = NI</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"150000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>Below &lt;50 Requested To Improve    = RI</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"1000\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> </a:t></a:r></a:p></xdr:txBody></xdr:sp><xdr:sp macro=\"\" textlink=\"\"><xdr:nvSpPr><xdr:cNvPr id=\"26\" name=\"Text Box 8\"></xdr:cNvPr><xdr:cNvSpPr txBox=\"1\"><a:spLocks noChangeArrowheads=\"1\"/></xdr:cNvSpPr></xdr:nvSpPr><xdr:spPr bwMode=\"auto\"><a:xfrm><a:off x=\"37660\" y=\"73466\"/><a:ext cx=\"61892\" cy=\"9391\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val=\"lt1\"><a:lumMod val=\"100000\"/><a:lumOff val=\"0\"/></a:schemeClr></a:solidFill><a:ln><a:noFill/></a:ln><a:extLst><a:ext uri=\"{91240B29-F687-4F45-9708-019B960494DF}\"><a14:hiddenLine xmlns:a14=\"http://schemas.microsoft.com/office/drawing/2010/main\" w=\"6350\"><a:solidFill><a:srgbClr val=\"000000\"/></a:solidFill><a:miter lim=\"800000\"/><a:headEnd/><a:tailEnd/></a14:hiddenLine></a:ext></a:extLst></xdr:spPr><xdr:txBody><a:bodyPr rot=\"0\" vert=\"horz\" wrap=\"square\" lIns=\"91440\" tIns=\"45720\" rIns=\"91440\" bIns=\"45720\" anchor=\"t\" anchorCtr=\"0\" upright=\"1\"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1200\" b=\"1\" baseline=\"0\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>2</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1200\" b=\"1\" baseline=\"30000\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>nd</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1200\" b=\"1\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> Quarter </a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1200\" b=\"1\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>Class teacher’s comment</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" b=\"0\" baseline=\"0\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> </a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" u=\"sng\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Calibri\"/></a:rPr><a:t>_________________________</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\" u=\"none\" baseline=\"0\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>      </a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1200\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>Signature </a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>_______</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"1000\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\" b=\"1\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>Parent’s name _______________________Date ___________ Sign _____________</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p></xdr:txBody></xdr:sp></xdr:grpSp><xdr:clientData/></xdr:twoCellAnchor>",
+  "<xdr:twoCellAnchor><xdr:from><xdr:col>6</xdr:col><xdr:colOff>507294</xdr:colOff><xdr:row>20</xdr:row><xdr:rowOff>150142</xdr:rowOff></xdr:from><xdr:to><xdr:col>11</xdr:col><xdr:colOff>452136</xdr:colOff><xdr:row>32</xdr:row><xdr:rowOff>112040</xdr:rowOff></xdr:to><xdr:sp macro=\"\" textlink=\"\"><xdr:nvSpPr><xdr:cNvPr id=\"23\" name=\"Text Box 4\"></xdr:cNvPr><xdr:cNvSpPr txBox=\"1\"><a:spLocks noChangeArrowheads=\"1\"/></xdr:cNvSpPr></xdr:nvSpPr><xdr:spPr bwMode=\"auto\"><a:xfrm><a:off x=\"4281351\" y=\"3438963\"/><a:ext cx=\"3206705\" cy=\"2388077\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln><a:extLst><a:ext uri=\"{909E8E84-426E-40DD-AFC4-6F175D3DCCD1}\"><a14:hiddenFill xmlns:a14=\"http://schemas.microsoft.com/office/drawing/2010/main\"><a:solidFill><a:srgbClr val=\"FFFFFF\"/></a:solidFill></a14:hiddenFill></a:ext><a:ext uri=\"{91240B29-F687-4F45-9708-019B960494DF}\"><a14:hiddenLine xmlns:a14=\"http://schemas.microsoft.com/office/drawing/2010/main\" w=\"6350\"><a:solidFill><a:srgbClr val=\"000000\"/></a:solidFill><a:miter lim=\"800000\"/><a:headEnd/><a:tailEnd/></a14:hiddenLine></a:ext></a:extLst></xdr:spPr><xdr:txBody><a:bodyPr rot=\"0\" vert=\"horz\" wrap=\"square\" lIns=\"91440\" tIns=\"45720\" rIns=\"91440\" bIns=\"45720\" anchor=\"t\" anchorCtr=\"0\" upright=\"1\"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>She / he is interested and concerned in learning.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>She / he listens &amp; follows directions.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> She / he works well independently.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> She / he respects rules and regulations properly.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> She / he completes his /her assignment. </a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\" algn=\"l\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>She / he iscreative and organized.</a:t></a:r></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>She / he participates in all activities.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> She / he is willing to take turns.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1050\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> Takes care of his / her materials</a:t></a:r><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t>.</a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"0\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Century Gothic\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> </a:t></a:r><a:endParaRPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:endParaRPr></a:p><a:p><a:pPr marL=\"0\" marR=\"0\"><a:lnSpc><a:spcPct val=\"115000\"/></a:lnSpc><a:spcBef><a:spcPts val=\"0\"/></a:spcBef><a:spcAft><a:spcPts val=\"1000\"/></a:spcAft></a:pPr><a:r><a:rPr lang=\"en-US\" sz=\"1100\"><a:effectLst/><a:latin typeface=\"Calibri\"/><a:ea typeface=\"Times New Roman\"/><a:cs typeface=\"Times New Roman\"/></a:rPr><a:t> </a:t></a:r></a:p></xdr:txBody></xdr:sp><xdr:clientData/></xdr:twoCellAnchor>"
+ ],
+ "block_rows": {
+  "3": {
+   "ht": 14.25,
+   "cells": [
+    {
+     "r": "A",
+     "s": 56,
+     "v": "\nክሪማሃሮወስ አካዳሚ  አዲስ አበባ\nCHRIMAHAROWS ACADEMY"
+    },
+    {
+     "r": "B",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 57,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 66,
+     "v": "Subject "
+    },
+    {
+     "r": "I",
+     "s": 67,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 67,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 68,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 72,
+     "v": "1st quarter"
+    },
+    {
+     "r": "M",
+     "s": 72,
+     "v": "2nd quarter"
+    },
+    {
+     "r": "N",
+     "s": 77,
+     "v": "1st semester"
+    },
+    {
+     "r": "O",
+     "s": 72,
+     "v": "3rd quarter"
+    },
+    {
+     "r": "P",
+     "s": 72,
+     "v": "4th quarter"
+    },
+    {
+     "r": "Q",
+     "s": 72,
+     "v": "Yearly average"
+    }
+   ]
+  },
+  "4": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "A",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "B",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 56,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 57,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 69,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 70,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 70,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 71,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 73,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 73,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 78,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 73,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 73,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 73,
+     "v": null
+    }
+   ]
+  },
+  "5": {
+   "ht": 14.25,
+   "cells": [
+    {
+     "r": "A",
+     "s": 58,
+     "v": "chrimaharows academy, ADDIS ABABA\n"
+    },
+    {
+     "r": "B",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 81,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Amharic"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "6": {
+   "ht": 12.75,
+   "cells": [
+    {
+     "r": "A",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "B",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 81,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": "English"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "7": {
+   "ht": 18.75,
+   "cells": [
+    {
+     "r": "A",
+     "s": 58,
+     "v": "የተማሪ የዉጤት መግለጫ ካርድ\n"
+    },
+    {
+     "r": "B",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 80,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 81,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Mathematics (National)"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "8": {
+   "ht": 15.0,
+   "cells": [
+    {
+     "r": "A",
+     "s": 62,
+     "v": "STUDENT’S REPORT CARD\n"
+    },
+    {
+     "r": "B",
+     "s": 98,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 98,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 98,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 98,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 98,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 99,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "9": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "A",
+     "s": 100,
+     "v": "Name:-"
+    },
+    {
+     "r": "B",
+     "s": 100,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 90,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 90,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 90,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 90,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 101,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "10": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "A",
+     "s": 19,
+     "v": "Grade:-"
+    },
+    {
+     "r": "B",
+     "s": 34,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 19,
+     "v": "Section:-"
+    },
+    {
+     "r": "D",
+     "s": 19,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 34,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "11": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "A",
+     "s": 19,
+     "v": "Age:-"
+    },
+    {
+     "r": "B",
+     "s": 34,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 19,
+     "v": "Gender:-"
+    },
+    {
+     "r": "D",
+     "s": 19,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 34,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "12": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "A",
+     "s": 63,
+     "v": "Academic Year:- "
+    },
+    {
+     "r": "B",
+     "s": 63,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 63,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 19,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Computer Education"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "13": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Health and Physical Education"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "14": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Career And Technical Education"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "15": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": "CITIZENSHIP"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "16": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Total"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "17": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": " Average"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "18": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": " Rank"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "19": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": " Conduct"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "20": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "H",
+     "s": 53,
+     "v": "Absentee"
+    },
+    {
+     "r": "I",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 54,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 55,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "21": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "G",
+     "s": 102,
+     "v": "Personal- traits and work habits\n"
+    },
+    {
+     "r": "H",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "22": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "23": {
+   "ht": 15.75,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 86,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "24": {
+   "ht": 16.5,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "25": {
+   "ht": 17.25,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "26": {
+   "ht": 16.5,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "27": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "28": {
+   "ht": 16.5,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "29": {
+   "ht": 15.0,
+   "cells": [
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "30": {
+   "ht": 17.25,
+   "cells": [
+    {
+     "r": "B",
+     "s": 18,
+     "v": "Grammar And Comprehension"
+    },
+    {
+     "r": "C",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "31": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "B",
+     "s": 18,
+     "v": "Vocab. & spelling"
+    },
+    {
+     "r": "C",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 85,
+     "v": null
+    },
+    {
+     "r": "L",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "M",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "N",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "O",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "P",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "Q",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "32": {
+   "ht": 18.75,
+   "cells": [
+    {
+     "r": "B",
+     "s": 18,
+     "v": "Spoken"
+    },
+    {
+     "r": "C",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "G",
+     "s": 103,
+     "v": null
+    },
+    {
+     "r": "H",
+     "s": 67,
+     "v": null
+    },
+    {
+     "r": "I",
+     "s": 67,
+     "v": null
+    },
+    {
+     "r": "J",
+     "s": 67,
+     "v": null
+    },
+    {
+     "r": "K",
+     "s": 67,
+     "v": null
+    }
+   ]
+  },
+  "33": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "B",
+     "s": 87,
+     "v": "Average"
+    },
+    {
+     "r": "C",
+     "s": 88,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 18,
+     "v": null
+    }
+   ]
+  },
+  "34": {
+   "ht": null,
+   "cells": [
+    {
+     "r": "B",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "C",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "D",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "E",
+     "s": 18,
+     "v": null
+    },
+    {
+     "r": "F",
+     "s": 18,
+     "v": null
+    }
+   ]
+  }
+ },
+ "block_merges": [
+  "Q3:Q4",
+  "P3:P4",
+  "O3:O4",
+  "M3:M4",
+  "L3:L4",
+  "H5:K5",
+  "B33:C33",
+  "A12:C12",
+  "H24:K24",
+  "H25:K25",
+  "H26:K26",
+  "H23:K23",
+  "H3:K4",
+  "A3:G4",
+  "A5:G6",
+  "A7:G7",
+  "A8:G8",
+  "C9:G9",
+  "A9:B9",
+  "H17:K17",
+  "H18:K18",
+  "H19:K19",
+  "H20:K20",
+  "H21:K21",
+  "H22:K22",
+  "H11:K11",
+  "H12:K12",
+  "H13:K13",
+  "H14:K14",
+  "H15:K15",
+  "H16:K16",
+  "H6:K6",
+  "H7:K7",
+  "H8:K8",
+  "H9:K9",
+  "H10:K10",
+  "H32:K32",
+  "G21:G32",
+  "H27:K27",
+  "H28:K28",
+  "H29:K29",
+  "H30:K30",
+  "H31:K31",
+  "N3:N4"
+ ],
+ "pitch": 36
+}

@@ -53,7 +53,7 @@ class Gradebook extends Admin_Controller
             if (!$this->teacherCanGrade($classID,$sectionID,$subjectID)) access_denied();
             $scheme=$this->gradebook_model->getOrCreateScheme($branchID,$classID,$sectionID,$subjectID,get_loggedin_user_id(),$term['id']);
             $components=$this->gradebook_model->syncExamComponents($scheme);
-            $students=$this->gradebook_model->getStudents($branchID,$classID,$sectionID);
+            $students=$this->gradebook_model->getStudents($branchID,$classID,$sectionID,(string)$this->input->post('sort'));
             $teacherMarks=$this->gradebook_model->getTeacherMarks($scheme['id']);
             $examComponents=array(); foreach($components as $component) if($component['component_type']==='exam') $examComponents[]=$component;
             $examScores=$this->gradebook_model->getExamScores($students,$examComponents,$classID,$sectionID,$subjectID);

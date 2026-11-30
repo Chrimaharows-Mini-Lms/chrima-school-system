@@ -96,6 +96,7 @@ $route['profile'] = 'profile/index';
 $route['sections'] = 'sections/index';
 $route['gradebook'] = 'gradebook/index';
 $route['gradebook/(:any)'] = 'gradebook/$1';
+$route['lesson_plan'] = 'lesson_plan/index';
 
 $route['authentication'] = 'authentication/index';
 $route['home'] = 'home/index';

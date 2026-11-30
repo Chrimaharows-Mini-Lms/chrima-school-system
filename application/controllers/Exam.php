@@ -374,7 +374,7 @@ class Exam extends Admin_Controller
                 access_denied();
             }
             $this->data['timetable_detail'] = $this->exam_model->getTimetableDetail($classID, $sectionID, $examID, $subjectID);
-            $this->data['student'] = $this->exam_model->getMarkAndStudent($branchID, $classID, $sectionID, $examID, $subjectID);
+            $this->data['student'] = $this->exam_model->getMarkAndStudent($branchID, $classID, $sectionID, $examID, $subjectID, (string)$this->input->post('sort'));
         }
 
         $this->data['sub_page'] = 'exam/marks_register';

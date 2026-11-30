@@ -57,6 +57,36 @@ class Communication_model extends MY_Model
         return $id;
     }
 
+    /** One separate message per parent (each parent sees it in his/her own inbox). Returns number of parents. */
+    public function bulk_compose_parents($branchID, $classID, $sectionID, $subject, $body)
+    {
+        $rows = $this->db->select('DISTINCT s.parent_id', false)
+            ->from('enroll as e')->join('student as s', 's.id = e.student_id', 'inner')
+            ->where(array('e.branch_id' => $branchID, 'e.session_id' => get_session_id(), 'e.class_id' => $classID, 'e.section_id' => $sectionID))
+            ->where('s.parent_id >', 0)
+            ->get()->result_array();
+        $sender = loggedin_role_id() . '-' . get_loggedin_user_id();
+        $now = date('Y-m-d H:i:s');
+        $batch = array();
+        foreach ($rows as $r) {
+            $batch[] = array('body' => $body, 'subject' => $subject, 'sender' => $sender, 'reciever' => '6-' . $r['parent_id'], 'created_at' => $now);
+        }
+        if (!empty($batch)) {
+            $this->db->insert_batch('message', $batch);
+        }
+        return count($batch);
+    }
+
+    /** Internal notification: delivered as a normal inbox message (shows in the bell + inbox). */
+    public function notify($roleID, $userID, $subject, $body, $senderRole = null, $senderID = null)
+    {
+        $sender = ($senderRole === null ? loggedin_role_id() : $senderRole) . '-' . ($senderID === null ? get_loggedin_user_id() : $senderID);
+        $this->db->insert('message', array(
+            'body' => $body, 'subject' => $subject, 'sender' => $sender,
+            'reciever' => $roleID . '-' . $userID, 'created_at' => date('Y-m-d H:i:s'),
+        ));
+    }
+
     public function mark_messages_read($message_id)
     {
         $activeUser = loggedin_role_id() . '-' . get_loggedin_user_id();
