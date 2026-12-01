@@ -240,9 +240,23 @@ class Exam_sheets extends Admin_Controller
     }
 
     // ------------------------------------------------------------ delivery (default design or uploaded design)
+    private function designDir()
+    {
+        return FCPATH . 'uploads/sheet_designs/';
+    }
+
+    /** One saved design per document type for the whole school (older per-branch files are still found). */
     private function designPath($branchID, $doc)
     {
-        return FCPATH . 'uploads/sheet_designs/' . (int)$branchID . '_' . $doc . '.xlsx';
+        $global = $this->designDir() . $doc . '.xlsx';
+        if (is_file($global)) {
+            return $global;
+        }
+        $legacy = glob($this->designDir() . '*_' . $doc . '.xlsx');
+        if (!empty($legacy)) {
+            return $legacy[0];
+        }
+        return $global;
     }
 
     private function binary($doc, $data)
@@ -599,11 +613,14 @@ class Exam_sheets extends Admin_Controller
             $this->fail($doc, 'That file is not a valid Excel (.xlsx) workbook.');
         }
         $z->close();
-        $dir = FCPATH . 'uploads/sheet_designs/';
+        $dir = $this->designDir();
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
-        if (!move_uploaded_file($_FILES['design']['tmp_name'], $this->designPath($this->currentBranch(), $doc))) {
+        foreach ((array)glob($dir . '*_' . $doc . '.xlsx') as $old) {
+            @unlink($old);
+        }
+        if (!move_uploaded_file($_FILES['design']['tmp_name'], $dir . $doc . '.xlsx')) {
             $this->fail($doc, 'The design could not be saved (check that uploads/ is writable).');
         }
         set_alert('success', 'Custom design saved. Use "Download with my design" to generate files from it.');
@@ -619,7 +636,10 @@ class Exam_sheets extends Admin_Controller
         if (!isset($this->docs[$doc])) {
             access_denied();
         }
-        @unlink($this->designPath($this->currentBranch(), $doc));
+        @unlink($this->designDir() . $doc . '.xlsx');
+        foreach ((array)glob($this->designDir() . '*_' . $doc . '.xlsx') as $old) {
+            @unlink($old);
+        }
         set_alert('success', 'Custom design removed. The default design will be used.');
         redirect('exam_sheets/' . $doc);
     }
