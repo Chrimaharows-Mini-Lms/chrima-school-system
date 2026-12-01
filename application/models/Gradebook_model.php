@@ -6,6 +6,59 @@ class Gradebook_model extends MY_Model
     public function __construct()
     {
         parent::__construct();
+        $this->ensureIndexes();
+    }
+
+    /**
+     * The core tables below ship without indexes, which makes every lookup scan the whole table
+     * (very slow on a production database). Create them once; a flag file prevents re-checking.
+     */
+    private function ensureIndexes()
+    {
+        $flag = APPPATH . 'cache/gradebook_indexes_v1.flag';
+        if (is_file($flag)) {
+            return;
+        }
+        $wanted = array(
+            'mark' => array(
+                'idx_mark_lookup' => '(`exam_id`,`class_id`,`section_id`,`subject_id`,`session_id`)',
+                'idx_mark_student' => '(`student_id`,`exam_id`)',
+            ),
+            'timetable_exam' => array(
+                'idx_te_lookup' => '(`exam_id`,`class_id`,`section_id`,`subject_id`)',
+                'idx_te_class' => '(`branch_id`,`session_id`,`class_id`,`section_id`)',
+            ),
+            'enroll' => array(
+                'idx_enroll_class' => '(`branch_id`,`session_id`,`class_id`,`section_id`)',
+                'idx_enroll_student' => '(`student_id`)',
+            ),
+            'subject_assign' => array(
+                'idx_sa_class' => '(`branch_id`,`session_id`,`class_id`,`section_id`)',
+                'idx_sa_teacher' => '(`teacher_id`)',
+            ),
+            'timetable_class' => array(
+                'idx_tc_teacher' => '(`teacher_id`,`session_id`)',
+                'idx_tc_class' => '(`class_id`,`section_id`,`session_id`)',
+            ),
+        );
+        $ok = true;
+        foreach ($wanted as $table => $indexes) {
+            if (!$this->db->table_exists($table)) {
+                continue;
+            }
+            foreach ($indexes as $name => $cols) {
+                $exists = $this->db->query('SHOW INDEX FROM `' . $table . '` WHERE Key_name = ' . $this->db->escape($name))->num_rows() > 0;
+                if (!$exists) {
+                    $res = @$this->db->query('ALTER TABLE `' . $table . '` ADD INDEX `' . $name . '` ' . $cols);
+                    if (!$res) {
+                        $ok = false;
+                    }
+                }
+            }
+        }
+        if ($ok) {
+            @file_put_contents($flag, date('c'));
+        }
     }
 
     public function teacherCanGrade($teacherID, $classID, $sectionID, $subjectID, $branchID)
@@ -279,38 +332,300 @@ class Gradebook_model extends MY_Model
         return $maximum;
     }
 
+    /** Marks of many students for a set of exams: ONE query (not one per student). Key: exam|subject|student */
+    private function loadMarkRows($classID, $sectionID, $examIDs, $studentIDs, $subjectIDs)
+    {
+        $map = array();
+        if (empty($examIDs) || empty($studentIDs) || empty($subjectIDs)) {
+            return $map;
+        }
+        $rows = $this->db->select('student_id, exam_id, subject_id, mark, absent')->from('mark')
+            ->where(array('session_id' => get_session_id(), 'class_id' => $classID, 'section_id' => $sectionID))
+            ->where_in('exam_id', array_values(array_unique($examIDs)))
+            ->where_in('subject_id', array_values(array_unique($subjectIDs)))
+            ->where_in('student_id', array_values(array_unique($studentIDs)))
+            ->get()->result_array();
+        foreach ($rows as $r) {
+            $k = $r['exam_id'] . '|' . $r['subject_id'] . '|' . $r['student_id'];
+            if (!isset($map[$k])) {
+                $map[$k] = $r;
+            }
+        }
+        return $map;
+    }
+
+    private function rawMaxFromDistribution($json)
+    {
+        $maximum = 0;
+        $distribution = json_decode((string)$json, true);
+        if (is_array($distribution)) {
+            foreach ($distribution as $item) {
+                if (is_array($item) && isset($item['full_mark']) && is_numeric($item['full_mark'])) {
+                    $maximum += max(0, (float)$item['full_mark']);
+                }
+            }
+        }
+        return $maximum;
+    }
+
+    /** Exam marks are entered on their original full-mark scale; convert to the component's gradebook weight. */
+    private function calcExamScore($markRow, $rawMaximum, $maxMark)
+    {
+        $score = 0;
+        $absent = false;
+        if (!empty($markRow)) {
+            $absent = !empty($markRow['absent']);
+            if (!$absent && !empty($markRow['mark'])) {
+                $values = json_decode($markRow['mark'], true);
+                if (is_array($values)) {
+                    foreach ($values as $value) {
+                        if (is_numeric($value)) {
+                            $score += (float)$value;
+                        }
+                    }
+                }
+            }
+        }
+        if ($rawMaximum > 0 && (float)$maxMark > 0) {
+            $score = ($score / $rawMaximum) * (float)$maxMark;
+        }
+        $score = min($score, (float)$maxMark);
+        return array('score' => $score, 'absent' => $absent, 'entered' => !empty($markRow));
+    }
+
     public function getExamScores($students, $examComponents, $classID, $sectionID, $subjectID)
     {
         $result = array();
+        if (empty($examComponents)) {
+            return $result;
+        }
+        $examIDs = array();
+        foreach ($examComponents as $c) {
+            $examIDs[] = (int)$c['exam_id'];
+        }
+        $studentIDs = array();
+        foreach ($students as $s) {
+            $studentIDs[] = (int)$s['student_id'];
+        }
+        $marks = $this->loadMarkRows($classID, $sectionID, $examIDs, $studentIDs, array($subjectID));
+        $raw = array();
+        if (!empty($examIDs)) {
+            $rows = $this->db->select('exam_id, mark_distribution')->where(array(
+                'class_id' => $classID, 'section_id' => $sectionID, 'subject_id' => $subjectID, 'session_id' => get_session_id(),
+            ))->where_in('exam_id', array_values(array_unique($examIDs)))->get('timetable_exam')->result_array();
+            foreach ($rows as $r) {
+                if (!isset($raw[$r['exam_id']])) {
+                    $raw[$r['exam_id']] = $this->rawMaxFromDistribution($r['mark_distribution']);
+                }
+            }
+        }
         foreach ($examComponents as $component) {
             $result[$component['id']] = array();
-            // Resolve once per exam component, not once per student.
-            $rawMaximum = $this->getExamRawMaximum($component['exam_id'], $classID, $sectionID, $subjectID);
+            $rawMaximum = isset($raw[$component['exam_id']]) ? $raw[$component['exam_id']] : 0;
             foreach ($students as $student) {
-                $markRow = $this->db->where(array(
-                    'student_id' => $student['student_id'], 'exam_id' => $component['exam_id'],
-                    'class_id' => $classID, 'section_id' => $sectionID, 'subject_id' => $subjectID,
-                    'session_id' => get_session_id(),
-                ))->get('mark')->row_array();
-                $score = 0; $absent = false;
-                if (!empty($markRow)) {
-                    $absent = !empty($markRow['absent']);
-                    if (!$absent && !empty($markRow['mark'])) {
-                        $values = json_decode($markRow['mark'], true);
-                        if (is_array($values)) foreach ($values as $value) if (is_numeric($value)) $score += (float)$value;
-                    }
-                }
-                // Exam marks are entered on their original full-mark scale (for example
-                // 40/50). Convert them proportionally to this component's gradebook weight
-                // (for example 16/20) instead of incorrectly clamping raw marks to 20.
-                if ($rawMaximum > 0 && (float)$component['max_mark'] > 0) {
-                    $score = ($score / $rawMaximum) * (float)$component['max_mark'];
-                }
-                $score = min($score, (float)$component['max_mark']);
-                $result[$component['id']][$student['student_id']] = array('score' => $score, 'absent' => $absent, 'entered' => !empty($markRow));
+                $k = $component['exam_id'] . '|' . $subjectID . '|' . $student['student_id'];
+                $result[$component['id']][$student['student_id']] = $this->calcExamScore(isset($marks[$k]) ? $marks[$k] : null, $rawMaximum, $component['max_mark']);
             }
         }
         return $result;
+    }
+
+    /**
+     * Term scores for EVERY subject of a class/section using a fixed number of queries
+     * (previously: several queries per student, per exam, per subject).
+     * Returns subject_id => array(scheme, components, scores, total) - same shape as getSubjectTermScores().
+     */
+    private function bulkSubjectTermScores($branchID, $classID, $sectionID, $subjects, $students, $termID)
+    {
+        $out = array();
+        if (empty($subjects)) {
+            return $out;
+        }
+        $sess = get_session_id();
+        $termID = $termID ? (int)$termID : null;
+        $by = get_loggedin_user_id();
+
+        // 1) schemes (create the missing ones)
+        $this->db->where(array('branch_id' => $branchID, 'session_id' => $sess, 'class_id' => $classID, 'section_id' => $sectionID));
+        if ($termID) {
+            $this->db->where('term_id', $termID);
+        } else {
+            $this->db->where('term_id IS NULL', null, false);
+        }
+        $schemes = array();
+        foreach ($this->db->get('gradebook_scheme')->result_array() as $r) {
+            if (!isset($schemes[$r['subject_id']])) {
+                $schemes[$r['subject_id']] = $r;
+            }
+        }
+        foreach ($subjects as $s) {
+            if (!isset($schemes[$s['subject_id']])) {
+                $schemes[$s['subject_id']] = $this->getOrCreateScheme($branchID, $classID, $sectionID, $s['subject_id'], $by, $termID);
+            }
+        }
+
+        // 2) scheduled exams of all subjects at once
+        $this->db->select('te.exam_id, te.subject_id, te.mark_distribution, e.name as exam_name, e.gradebook_weight');
+        $this->db->from('timetable_exam as te');
+        $this->db->join('exam as e', 'e.id = te.exam_id', 'inner');
+        $this->db->join('exam_term as et', 'et.id = e.term_id', 'left');
+        $this->db->join('gradebook_term as gt', "gt.session_id = e.session_id AND gt.branch_id = 0 AND gt.name = et.name", 'left', false);
+        $this->db->where(array('te.branch_id' => $branchID, 'te.session_id' => $sess, 'te.class_id' => $classID, 'te.section_id' => $sectionID));
+        if ($termID) {
+            $this->db->group_start();
+            $this->db->where('e.grading_term_id', $termID);
+            $this->db->or_group_start();
+            $this->db->where('e.grading_term_id IS NULL', null, false);
+            $this->db->where('gt.id', $termID);
+            $this->db->group_end();
+            $this->db->group_end();
+        }
+        $this->db->order_by('te.exam_date', 'ASC');
+        $tt = array();
+        foreach ($this->db->get()->result_array() as $r) {
+            $tt[$r['subject_id']][] = $r;
+        }
+
+        // 3) existing components of all schemes at once
+        $schemeIDs = array();
+        foreach ($schemes as $sc) {
+            $schemeIDs[] = (int)$sc['id'];
+        }
+        $existing = array();
+        foreach ($this->db->where_in('scheme_id', $schemeIDs)->get('gradebook_component')->result_array() as $c) {
+            if ($c['component_type'] === 'exam') {
+                $existing[$c['scheme_id']][$c['exam_id']] = $c;
+            }
+        }
+
+        // 4) sync exam components - write only when something really changed
+        $changed = false;
+        $inserts = array();
+        $rawMax = array();
+        foreach ($subjects as $s) {
+            $sid = $s['subject_id'];
+            $scheme = $schemes[$sid];
+            $sort = 1;
+            $desired = array();
+            if (isset($tt[$sid])) {
+                foreach ($tt[$sid] as $row) {
+                    $maxMark = $this->rawMaxFromDistributionPlain($row['mark_distribution']);
+                    if (!isset($rawMax[$sid][$row['exam_id']])) {
+                        $rawMax[$sid][$row['exam_id']] = $this->rawMaxFromDistribution($row['mark_distribution']);
+                    }
+                    if (isset($row['gradebook_weight']) && $row['gradebook_weight'] !== null && (float)$row['gradebook_weight'] > 0) {
+                        $maxMark = (float)$row['gradebook_weight'];
+                    }
+                    if ($maxMark <= 0) {
+                        continue;
+                    }
+                    $desired[$row['exam_id']] = array('name' => $row['exam_name'], 'max_mark' => $maxMark, 'sort_order' => $sort++);
+                }
+            }
+            foreach ($desired as $examID => $d) {
+                $ex = isset($existing[$scheme['id']][$examID]) ? $existing[$scheme['id']][$examID] : null;
+                if ($ex) {
+                    if ($ex['name'] !== $d['name'] || abs((float)$ex['max_mark'] - $d['max_mark']) > 0.0001 || (int)$ex['sort_order'] !== (int)$d['sort_order']) {
+                        $this->db->where('id', $ex['id'])->update('gradebook_component', array(
+                            'name' => $d['name'], 'max_mark' => $d['max_mark'], 'sort_order' => $d['sort_order'],
+                        ));
+                        $changed = true;
+                    }
+                } else {
+                    $inserts[] = array(
+                        'scheme_id' => $scheme['id'], 'name' => $d['name'], 'component_type' => 'exam', 'exam_id' => $examID,
+                        'max_mark' => $d['max_mark'], 'sort_order' => $d['sort_order'], 'created_by' => $scheme['created_by'],
+                    );
+                }
+            }
+        }
+        if (!empty($inserts)) {
+            $this->db->insert_batch('gradebook_component', $inserts);
+            $changed = true;
+        }
+
+        // 5) final components of every scheme (one query)
+        $comps = array();
+        $rows = $this->db->where_in('scheme_id', $schemeIDs)->get('gradebook_component')->result_array();
+        usort($rows, function ($a, $b) {
+            if ($a['component_type'] !== $b['component_type']) {
+                return strcmp($a['component_type'], $b['component_type']);
+            }
+            if ((int)$a['sort_order'] !== (int)$b['sort_order']) {
+                return (int)$a['sort_order'] < (int)$b['sort_order'] ? -1 : 1;
+            }
+            return (int)$a['id'] < (int)$b['id'] ? -1 : 1;
+        });
+        $teacherCompIDs = array();
+        $examIDs = array();
+        foreach ($rows as $c) {
+            $comps[$c['scheme_id']][] = $c;
+            if ($c['component_type'] === 'exam') {
+                $examIDs[] = (int)$c['exam_id'];
+            } else {
+                $teacherCompIDs[] = (int)$c['id'];
+            }
+        }
+
+        // 6) teacher marks (one query) and exam marks (one query)
+        $teacherMarks = array();
+        if (!empty($teacherCompIDs)) {
+            foreach ($this->db->select('component_id, student_id, raw_mark')->where_in('component_id', $teacherCompIDs)->get('gradebook_mark')->result_array() as $r) {
+                $teacherMarks[$r['component_id']][$r['student_id']] = (float)$r['raw_mark'];
+            }
+        }
+        $studentIDs = array();
+        foreach ($students as $st) {
+            $studentIDs[] = (int)$st['student_id'];
+        }
+        $subjectIDs = array();
+        foreach ($subjects as $s) {
+            $subjectIDs[] = (int)$s['subject_id'];
+        }
+        $marks = $this->loadMarkRows($classID, $sectionID, $examIDs, $studentIDs, $subjectIDs);
+
+        // 7) totals
+        foreach ($subjects as $s) {
+            $sid = $s['subject_id'];
+            $scheme = $schemes[$sid];
+            $list = isset($comps[$scheme['id']]) ? $comps[$scheme['id']] : array();
+            $totalMax = 0;
+            foreach ($list as $c) {
+                $totalMax += (float)$c['max_mark'];
+            }
+            $scores = array();
+            foreach ($students as $st) {
+                $stid = $st['student_id'];
+                $total = 0;
+                foreach ($list as $c) {
+                    if ($c['component_type'] === 'exam') {
+                        $k = $c['exam_id'] . '|' . $sid . '|' . $stid;
+                        $raw = isset($rawMax[$sid][$c['exam_id']]) ? $rawMax[$sid][$c['exam_id']] : 0;
+                        $r = $this->calcExamScore(isset($marks[$k]) ? $marks[$k] : null, $raw, $c['max_mark']);
+                        $total += (float)$r['score'];
+                    } else {
+                        $total += isset($teacherMarks[$c['id']][$stid]) ? $teacherMarks[$c['id']][$stid] : 0;
+                    }
+                }
+                $scores[$stid] = min(100, max(0, $total));
+            }
+            $out[$sid] = array('scheme' => $scheme, 'components' => $list, 'scores' => $scores, 'total' => $totalMax);
+        }
+        return $out;
+    }
+
+    private function rawMaxFromDistributionPlain($json)
+    {
+        $m = 0;
+        $d = json_decode((string)$json, true);
+        if (is_array($d)) {
+            foreach ($d as $a) {
+                if (is_array($a) && isset($a['full_mark']) && is_numeric($a['full_mark'])) {
+                    $m += (float)$a['full_mark'];
+                }
+            }
+        }
+        return $m;
     }
 
     public function saveTeacherMarks($schemeID, $marks)
@@ -412,10 +727,7 @@ class Gradebook_model extends MY_Model
     {
         $students = $this->getStudents($branchID, $classID, $sectionID);
         $subjects = $this->getSubjectsForClassSection($branchID, $classID, $sectionID);
-        $subjectScores = array();
-        foreach ($subjects as $subject) {
-            $subjectScores[$subject['subject_id']] = $this->getSubjectTermScores($branchID, $classID, $sectionID, $subject['subject_id'], $termID, $students);
-        }
+        $subjectScores = $this->bulkSubjectTermScores($branchID, $classID, $sectionID, $subjects, $students, $termID);
 
         $rows = array();
         foreach ($students as $student) {
@@ -451,6 +763,12 @@ class Gradebook_model extends MY_Model
             $termReports[$term['id']] = $this->getClassTermReport($branchID, $classID, $sectionID, $term['id']);
         }
 
+        $lookup = array();
+        foreach ($termReports as $tid => $tr) {
+            foreach ($tr['students'] as $r) {
+                $lookup[$tid][$r['student']['student_id']] = $r;
+            }
+        }
         $rows = array();
         foreach ($students as $student) {
             $termAverages = array();
@@ -458,13 +776,7 @@ class Gradebook_model extends MY_Model
             $annualSum = 0;
             $termCount = 0;
             foreach ($terms as $term) {
-                $found = null;
-                foreach ($termReports[$term['id']]['students'] as $r) {
-                    if ($r['student']['student_id'] == $student['student_id']) {
-                        $found = $r;
-                        break;
-                    }
-                }
+                $found = isset($lookup[$term['id']][$student['student_id']]) ? $lookup[$term['id']][$student['student_id']] : null;
                 $avg = $found ? $found['average'] : 0;
                 $termAverages[$term['id']] = $avg;
                 $termScores[$term['id']] = $found ? $found['scores'] : array();
