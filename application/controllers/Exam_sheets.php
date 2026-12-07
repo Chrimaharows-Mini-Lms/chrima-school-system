@@ -699,48 +699,99 @@ class Exam_sheets extends Admin_Controller
         return $data;
     }
 
-    private function buildReportCard($data, $students, $subjects, $terms, $m, $has)
-    {
-        $nTerms = count($terms);
-        $card = array();
-        $avgByCol = array(0 => array(), 1 => array(), 2 => array(), 3 => array(), 4 => array(), 5 => array());
-        foreach ($students as $st) {
-            $sid = $st['id'];
-            $cols = array(array(), array(), array(), array(), array(), array());
-            foreach ($subjects as $sub) {
-                $x = $sub['id'];
-                $t = array();
-                for ($ti = 0; $ti < $nTerms; $ti++) {
-                    $t[$ti] = isset($m[$sid][$ti][$x]) ? $m[$sid][$ti][$x] : null;
-                }
-                $cols[0][$x] = isset($t[0]) ? $t[0] : null;
-                $cols[1][$x] = isset($t[1]) ? $t[1] : null;
-                $cols[2][$x] = (isset($t[0]) && isset($t[1]) && $t[0] !== null && $t[1] !== null) ? ($t[0] + $t[1]) / 2 : null;
-                $cols[3][$x] = isset($t[2]) ? $t[2] : null;
-                $cols[4][$x] = isset($t[3]) ? $t[3] : null;
-                $cols[5][$x] = $this->meanOf($t);
-            }
-            for ($c = 0; $c < 6; $c++) {
-                $avgByCol[$c][] = $this->meanOf($cols[$c]);
-            }
-            $card[$sid] = array('cols' => $cols, 'rank' => array(null, null, null, null, null, null));
-        }
-        for ($c = 0; $c < 6; $c++) {
-            $ranks = $this->xlsx_sheets->rankValues($avgByCol[$c]);
-            foreach ($students as $i => $st) {
-                $card[$st['id']]['rank'][$c] = $ranks[$i];
-            }
-        }
-        $data['subjects'] = $subjects;
-        $data['card'] = $card;
-        $data['col_headers'] = array(
-            isset($terms[0]) ? $terms[0]['name'] : '',
-            isset($terms[1]) ? $terms[1]['name'] : '',
-            '',
-            isset($terms[2]) ? $terms[2]['name'] : '',
-            isset($terms[3]) ? $terms[3]['name'] : '',
-            '',
+    
+private function buildReportCard($data, $students, $subjects, $terms, $m, $has)
+{
+    $card = array();
+
+    $avgByCol = array(
+        0 => array(),
+        1 => array(),
+        2 => array(),
+        3 => array(),
+        4 => array(),
+        5 => array()
+    );
+
+    foreach ($students as $st) {
+        $sid = $st['id'];
+
+        $cols = array(
+            array(), array(), array(),
+            array(), array(), array()
         );
-        return $data;
+
+        foreach ($subjects as $sub) {
+            $x = $sub['id'];
+            $t = array();
+
+            for ($ti = 0; $ti < 4; $ti++) {
+                $t[$ti] = isset($m[$sid][$ti][$x])
+                    ? $m[$sid][$ti][$x]
+                    : null;
+            }
+
+            // Individual quarter marks
+            $cols[0][$x] = $t[0];
+            $cols[1][$x] = $t[1];
+
+            // First semester average (requires both quarters)
+            $cols[2][$x] = (
+                $t[0] !== null && $t[1] !== null
+            ) ? ($t[0] + $t[1]) / 2 : null;
+
+            // Third and fourth quarters
+            $cols[3][$x] = $t[2];
+            $cols[4][$x] = $t[3];
+
+            // Yearly average: requires all four quarters
+            $allTermsFilled = true;
+
+            for ($i = 0; $i < 4; $i++) {
+                if ($t[$i] === null) {
+                    $allTermsFilled = false;
+                    break;
+                }
+            }
+
+            $cols[5][$x] = $allTermsFilled
+                ? array_sum($t) / 4
+                : null;
+        }
+
+        // Calculate student averages for each column
+        for ($c = 0; $c < 6; $c++) {
+            $avgByCol[$c][] = $this->meanOf($cols[$c]);
+        }
+
+        $card[$sid] = array(
+            'cols' => $cols,
+            'rank' => array(null, null, null, null, null, null)
+        );
     }
+
+    // Calculate rankings
+    for ($c = 0; $c < 6; $c++) {
+        $ranks = $this->xlsx_sheets->rankValues($avgByCol[$c]);
+
+        foreach ($students as $i => $st) {
+            $card[$st['id']]['rank'][$c] = $ranks[$i];
+        }
+    }
+
+    $data['subjects'] = $subjects;
+    $data['card'] = $card;
+
+    $data['col_headers'] = array(
+        isset($terms[0]) ? $terms[0]['name'] : '',
+        isset($terms[1]) ? $terms[1]['name'] : '',
+        '',
+        isset($terms[2]) ? $terms[2]['name'] : '',
+        isset($terms[3]) ? $terms[3]['name'] : '',
+        ''
+    );
+
+    return $data;
+}
+
 }

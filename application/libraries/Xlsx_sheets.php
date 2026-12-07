@@ -418,8 +418,15 @@ class Xlsx_sheets
                 }, $m);
             }
             foreach ($sp['anchors'] as $a) {
-                $an[] = $this->shiftAnchor($a, $sh, $idc);
-            }
+    // blank only the "2nd Quarter" line, keep the teacher's comment, signature and parent lines
+    $a = preg_replace(
+        '/<a:p>(?:(?!<a:p>).)*?<a:t>2<\/a:t>.*?<\/a:p>/s',
+        '<a:p><a:endParaRPr lang="en-US" sz="1200"/></a:p>',
+        $a,
+        1
+    );
+    $an[] = $this->shiftAnchor($a, $sh, $idc);
+}
             if ($k < $nStud - 1) {
                 $breaks[] = $P * ($k + 1);
             }
