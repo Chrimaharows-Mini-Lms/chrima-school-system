@@ -103,5 +103,6 @@ $route['home'] = 'home/index';
 
 $route['404_override'] = 'errors';
 $route['default_controller'] = 'home';
+$route['api/resources/list/(:any)'] = 'api/resources/list_rows/$1';
 $route['(:any)'] = 'home/index/$1';
 $route['translate_uri_dashes'] = FALSE;
